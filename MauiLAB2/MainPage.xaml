@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiLAB2.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="DICKY TEO - BCS23020015">
+
+    <!-- Add NavigationPage.TitleView to center the title -->
+    <NavigationPage.TitleView>
+        <Label Text="Pet Adpaation App"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="Black"/>
+    </NavigationPage.TitleView>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+              ColumnDefinitions="*"
+              RowSpacing="0"
+              Padding="0"
+              BackgroundColor="White">
+
+            <!-- Top Banner with Pet Image -->
+            <Frame Grid.Row="0"
+                   Padding="0"
+                   CornerRadius="0"
+                   HasShadow="False"
+                   BackgroundColor="White"
+                   HeightRequest="250">
+                <Image Source="beager.jpg"
+                       Aspect="AspectFill"/>
+            </Frame>
+
+            <!-- Light Blue Background Box (not border) -->
+            <Frame Grid.Row="1"
+                   BackgroundColor="#87CEEB"
+                   CornerRadius="20"
+                   HasShadow="True"
+                   Margin="20,-30,20,0"
+                   Padding="25">
+
+                <Grid RowDefinitions="Auto,Auto,Auto"
+                      RowSpacing="12">
+
+                    <!-- First Row: Name and Gender -->
+                    <Grid Grid.Row="0"
+                          ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="JuneJune"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="Black"
+                               HorizontalOptions="Start"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="♂"
+                               FontSize="20"
+                               TextColor="Black"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Second Row: Breed and Age -->
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="Beagle"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="Black"
+                               HorizontalOptions="Start"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="⏰1 year old"
+                               FontSize="16"
+                               TextColor="Black"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Third Row: Location (centered) -->
+                    <Label Grid.Row="2"
+                           Text="• $ILLuGroup, 5M, Tamash Rantau Pariping, 90000 Situ, Sarawak"
+                           FontSize="14"
+                           TextColor="Black"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </Grid>
+            </Frame>
+
+            <!-- Owner Information -->
+            <Frame Grid.Row="2"
+                   Padding="25"
+                   CornerRadius="15"
+                   HasShadow="False"
+                   BackgroundColor="White"
+                   Margin="20,20,20,0"
+                   BorderColor="Transparent">
+
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="15"
+                      VerticalOptions="Center">
+
+                    <!-- Owner Image -->
+                    <Border Grid.Column="0"
+                            HeightRequest="60"
+                            WidthRequest="60"
+                            StrokeShape="RoundRectangle 30"
+                            BackgroundColor="LightGray">
+                        <Image Source="owner.jpg"
+                               Aspect="AspectFill"/>
+                    </Border>
+
+                    <!-- Owner Name and Role -->
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Sung JinWoo"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
+                        <Label Text="Owner"
+                               FontSize="14"
+                               TextColor="#666666"/>
+                    </VerticalStackLayout>
+
+                    <!-- Date -->
+                    <Label Grid.Column="2"
+                           Text="4.3.2025"
+                           FontSize="14"
+                           TextColor="#666666"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Frame>
+
+            <!-- Description -->
+            <Label Grid.Row="3"
+                   Text="Hi! JuneJune is a happy, friendly 1-year-old who loves being outdoors, especially riding his scooter and playing at the park. He plays well with other children and enjoys helping with baking. He is looking for a family that enjoys an active lifestyle"
+                   FontSize="16"
+                   TextColor="Black"
+                   HorizontalOptions="Start"
+                   Margin="40,15,20,0"/>
+
+            <!-- Bottom Action Buttons -->
+            <Grid Grid.Row="5"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="15"
+                  Margin="20"
+                  VerticalOptions="End">
+
+                <!-- Like Button -->
+                <Button x:Name="LikeButton"
+                        Grid.Column="0"
+                        Text="🤍 Like"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        BorderColor="#DDDDDD"
+                        BorderWidth="2"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Clicked="OnLikeClicked"/>
+
+                <!-- Adoption Button with Light Blue Color -->
+                <Button x:Name="AdoptButton"
+                        Grid.Column="1"
+                        Text="Adoption"
+                        BackgroundColor="#87CEEB"
+                        TextColor="Black"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Clicked="OnAdoptionClicked"/>
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,8 +1,8 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage x:Class="MauiLAB2.MainPage"
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiLAB2.Views.Pages.MainPage.MainPage"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             Title="DICKY TEO - BCS23020015">
+             Title="DICKY TEO WEI KWUANK - BCS23020015">
 
     <!-- Add NavigationPage.TitleView to center the title -->
     <NavigationPage.TitleView>
@@ -81,7 +81,7 @@
 
                     <!-- Third Row: Location (centered) -->
                     <Label Grid.Row="2"
-                           Text="• $ILLuGroup, 5M, Tamash Rantau Pariping, 90000 Situ, Sarawak"
+                           Text="• $ILLuGroup, 5M, Tamash Rantau Pariping, 90000 Sibu, Sarawak"
                            FontSize="14"
                            TextColor="Black"
                            HorizontalOptions="Center"
@@ -150,9 +150,8 @@
                   VerticalOptions="End">
 
                 <!-- Like Button -->
-                <Button x:Name="LikeButton"
+        <Button x:Name="LikeButton"
                         Grid.Column="0"
-                        Text="🤍 Like"
                         BackgroundColor="White"
                         TextColor="Black"
                         FontSize="16"
@@ -161,19 +160,20 @@
                         BorderWidth="2"
                         CornerRadius="25"
                         HeightRequest="50"
-                        Clicked="OnLikeClicked"/>
+                Text="{Binding LikeButtonText}"
+                Command="{Binding LikeCommand}"/>
 
                 <!-- Adoption Button with Light Blue Color -->
-                <Button x:Name="AdoptButton"
+        <Button x:Name="AdoptButton"
                         Grid.Column="1"
-                        Text="Adoption"
-                        BackgroundColor="#87CEEB"
                         TextColor="Black"
                         FontSize="16"
                         FontAttributes="Bold"
                         CornerRadius="25"
                         HeightRequest="50"
-                        Clicked="OnAdoptionClicked"/>
+                Text="{Binding AdoptionButtonText}"
+                BackgroundColor="{Binding AdoptionButtonColor}"
+                Command="{Binding AdoptionCommand}"/>
             </Grid>
         </Grid>
     </ScrollView>
